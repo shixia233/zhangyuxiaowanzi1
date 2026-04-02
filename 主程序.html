@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* 页面背景样式 */
+        body {
+            /* 替换为你的背景图片路径（本地路径/网络链接均可） */
+            background: url("IMG_20250515_182452(1).jpg") no-repeat center center fixed;
+            background-size: cover; /* 背景图全屏覆盖 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* 页面高度占满视口 */
+        }
+
+        /* 半透明登录框样式 */
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.8); /* 半透明白色 */
+            padding: 40px 30px;
+            border-radius: 10px; /* 圆角 */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* 阴影提升质感 */
+            width: 100%;
+            max-width: 400px; /* 登录框最大宽度 */
+            /* 过渡动画 - 让悬浮效果更丝滑 */
+            transition: all 0.3s ease-in-out;
+            /* 轻微的立体效果基底 */
+            transform: translateY(0);
+        }
+
+        /* 鼠标悬浮时的浮动效果 */
+        .login-container:hover {
+            transform: translateY(-8px); /* 向上浮动8px */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* 增强阴影，提升层次感 */
+            background-color: rgba(255, 255, 255, 0.85); /* 轻微提高不透明度 */
+        }
+
+        /* 标题样式 */
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 24px;
+            /* 标题也加轻微过渡 */
+            transition: color 0.3s;
+        }
+
+        /* 登录框悬浮时标题颜色微变 */
+        .login-container:hover .login-title {
+            color: #409eff;
+        }
+
+        /* 输入框容器样式 */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        /* 输入框样式 */
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s; /* 输入框阴影过渡 */
+        }
+
+        /* 输入框聚焦样式 */
+        .input-group input:focus {
+            border-color: #409eff;
+            box-shadow: 0 0 8px rgba(64, 158, 255, 0.2); /* 聚焦时轻微发光 */
+        }
+
+        /* 提示文字样式 */
+        .tip-text {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer; /* 鼠标指针变为手型 */
+            transition: color 0.3s, transform 0.2s; /* 提示文字过渡 */
+        }
+
+        /* 提示文字hover效果 */
+        .tip-text:hover {
+            color: #409eff;
+            transform: scale(1.05); /* 提示文字轻微放大 */
+        }
+
+        /* 登录按钮样式 */
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #409eff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s; /* 按钮全属性过渡 */
+            /* 按钮轻微立体 */
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(64, 158, 255, 0.2);
+        }
+
+        /* 登录按钮hover效果 */
+        .login-btn:hover {
+            background-color: #337ecc;
+            transform: translateY(-2px); /* 按钮轻微上浮 */
+            box-shadow: 0 4px 10px rgba(64, 158, 255, 0.3); /* 按钮阴影增强 */
+        }
+
+        /* 按钮点击时的下压效果 */
+        .login-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(64, 158, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录框容器 -->
+    <div class="login-container">
+        <h2 class="login-title">用户登录</h2>
+        
+        <!-- 账号输入框 -->
+        <div class="input-group">
+            <input type="text" id="account" placeholder="请输入账号">
+        </div>
+        
+        <!-- 密码输入框 -->
+        <div class="input-group">
+            <input type="password" id="password" placeholder="请输入密码">
+        </div>
+        
+        <!-- 提示文字 -->
+        <div class="tip-text" id="tipBtn">点击查看账号密码提示</div>
+        
+        <!-- 登录按钮 -->
+        <button class="login-btn" id="loginBtn">登录</button>
+    </div>
+
+    <script>
+        // 获取元素
+        const tipBtn = document.getElementById('tipBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const accountInput = document.getElementById('account');
+        const passwordInput = document.getElementById('password');
+
+        // 提示文字点击事件 - 弹出提示弹窗
+        tipBtn.addEventListener('click', function() {
+            alert('账号：微信号，密码：你生日');
+        });
+
+        // 登录按钮点击事件 - 验证账号密码并跳转
+        loginBtn.addEventListener('click', function() {
+            // 获取输入的账号和密码
+            const account = accountInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            // 验证账号密码（指定的账号和密码）
+            const correctAccount = 'yzzxqzyq';
+            const correctPassword = '20050514';
+
+            if (!account || !password) {
+                alert('请输入账号和密码！');
+                return;
+            }
+
+            if (account === correctAccount && password === correctPassword) {
+                alert('登录成功！即将跳转到目标页面');
+                // ******** 核心修改：登录成功跳转 ********
+                // 替换为你同一文件夹下的第二个网页文件名（比如index2.html、success.html等）
+                window.location.href = "Untitled-1.html"; 
+            } else {
+                alert('账号或密码错误，请重新输入！');
+                // 清空输入框
+                accountInput.value = '';
+                passwordInput.value = '';
+            }
+        });
+
+        // 按回车键触发登录
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
